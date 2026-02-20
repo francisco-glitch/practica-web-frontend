@@ -1,0 +1,8 @@
+<mat-form-field>
+  <mat-label>Proveedor</mat-label>
+  <mat-select (selectionChange)="changeProveedor($event.value)">
+    @for (proveedor of proveedores; track proveedor.id) {
+      <mat-option [value]="proveedor" [matTooltip]="proveedor.descripcion" matTooltipPosition="after" >{{proveedor.nombre}}</mat-option>
+    }
+  </mat-select>
+</mat-form-field>

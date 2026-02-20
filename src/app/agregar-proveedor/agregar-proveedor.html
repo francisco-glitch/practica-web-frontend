@@ -1,0 +1,31 @@
+<mat-card>
+  <mat-card-content>
+    <form [formGroup]="proveedorForm">
+      <mat-grid-list cols="1">
+        <div>
+          <app-proveedor-select (selected)="selectProveedor($event)"></app-proveedor-select>
+        </div>
+
+        <div>
+          <mat-form-field appearance="outline">
+            <mat-label>Clave</mat-label>
+            <input matInput type="text" formControlName="clave">
+          </mat-form-field>
+        </div>
+
+        <div>
+          <mat-form-field appearance="outline">
+            <mat-label>Costo</mat-label>
+            <input matInput type="number" formControlName="costo">
+          </mat-form-field>
+        </div>
+
+        <button mat-button mat-raised-button type="submit" [disabled]="!proveedorForm.valid" (click)="addProveedor()">Guardar</button>
+        <button matButton="outlined" mat-dialog-close (click)="close()">Cancelar</button>
+      </mat-grid-list>
+    </form>
+    <div>
+    </div>
+  </mat-card-content>
+</mat-card>
+

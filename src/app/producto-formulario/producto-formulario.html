@@ -1,0 +1,90 @@
+<h2 mat-dialog-title>Producto</h2>
+<div>
+  <mat-dialog-content>
+    <div>
+      <form [formGroup]="productoForm">
+        <mat-form-field appearance="outline">
+          <mat-label>Clave</mat-label>
+          <input matInput formControlName="clave">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Nombre</mat-label>
+          <input matInput formControlName="nombre">
+        </mat-form-field>
+        <div>
+          <mat-form-field appearance="outline">
+            <mat-label>Precio</mat-label>
+            <input matInput type="number" formControlName="precio">
+          </mat-form-field>
+
+          <div>
+            <section>
+              Estatus: {{!productoForm.get('deleted_at')?.value? 'Activo':'Inactivo'}}
+              <button matButton="outlined" (click)="cambiarEstatusProducto()">Cambiar estatus</button>
+            </section>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div>
+      <app-tipo-producto-select (selected)="selectedTipoProducto($event)" [selectedId]="selectedIdTipoProducto"></app-tipo-producto-select>
+    </div>
+
+    <div>
+      <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+        <ng-container matColumnDef="proveedor">
+          <th mat-header-cell *matHeaderCellDef> Proveedor </th>
+          <td mat-cell *matCellDef="let producto"> {{producto.proveedor?.nombre}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="clave">
+          <th mat-header-cell *matHeaderCellDef> Clave </th>
+          <td mat-cell *matCellDef="let producto"> {{producto.clave}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="costo">
+          <th mat-header-cell *matHeaderCellDef> Costo </th>
+          <td mat-cell *matCellDef="let producto"> {{producto.costo | currency}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="editar">
+          <th mat-header-cell *matHeaderCellDef> Editar </th>
+          <td mat-cell *matCellDef="let producto">
+            <button matIconButton (click)="updateProductoProveedor(producto)">
+              <mat-icon>edit</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="eliminar">
+          <th mat-header-cell *matHeaderCellDef> Eliminar </th>
+          <td mat-cell *matCellDef="let producto">
+            <button matIconButton (click)="deleteProductoProveedor(producto.id)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </div>
+    @if (accion !== "consultar") {
+      <div>
+        <button matButton="outlined" (click)="agregarProveedor()">Agregar Proveedor</button>
+      </div>
+    }
+  </mat-dialog-content>
+</div>
+<mat-dialog-actions align="end">
+  <button matButton="outlined" mat-dialog-close (click)="close()">Cancelar</button>
+  @if (accion !== "consultar") {
+    @if (productoForm.get("id")?.value) {
+      <button matButton="outlined" [disabled]="!productoForm.valid" (click)="editarProducto()">Editar</button>
+    } @else {
+      <button matButton="outlined" [disabled]="!productoForm.valid" (click)="guardarProducto()" >Agregar</button>
+    }
+  }
+
+</mat-dialog-actions>

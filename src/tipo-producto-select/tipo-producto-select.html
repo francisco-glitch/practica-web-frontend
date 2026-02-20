@@ -1,0 +1,9 @@
+<mat-form-field>
+  <mat-label>Tipo Producto</mat-label>
+  <mat-select [value]="selectedId" (selectionChange)="changeTipoProducto($event.value)" [compareWith]="compareObjects">
+    <mat-option value="0">Sin seleccionar</mat-option>
+    @for (tipoProducto of tipoproductos; track tipoProducto.id) {
+      <mat-option [value]="tipoProducto" [matTooltip]="tipoProducto.descripcion" matTooltipPosition="after" >{{tipoProducto.nombre}}</mat-option>
+    }
+  </mat-select>
+</mat-form-field>
