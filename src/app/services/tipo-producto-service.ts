@@ -2,14 +2,19 @@ import { Injectable } from '@angular/core';
 import {HttpClient, HttpParams} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {TipoProducto} from '../model/TipoProducto';
+import {environment} from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class TipoProductoService {
-  private apiURL = 'http://localhost:8080/tipoproducto';
+  private apiURL= '';
 
-  constructor(private http: HttpClient) { }
+  constructor(
+    private http: HttpClient,
+  ) {
+    this.apiURL = `${environment.apiUrl}/tipoproducto`;
+  }
 
   findTipoProducto(soloActivos: number): Observable<TipoProducto[]> {
     let params = new HttpParams()
